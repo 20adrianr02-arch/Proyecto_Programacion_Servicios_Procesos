@@ -12,4 +12,6 @@ Cada programa resuelve uno de los cuatro problemas de PixelLote y trae su salida
 
 Extra: `hilos/ProductorConsumidorFotos.java` (`BlockingQueue`).
 
+Presentación: [`presentacion/PixelLote_presentacion.pdf`](presentacion/PixelLote_presentacion.pdf) (original en `.pptx`).
+
 Cómo compilar y ejecutar: ver [LEEME.txt](LEEME.txt).
