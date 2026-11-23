@@ -1,0 +1,27 @@
+== 1. N = 3 hilos con Thread ==
+  Thread-3 convierte (lo ejecuta el hilo: Thread-3)
+  Thread-2 convierte (lo ejecuta el hilo: Thread-2)
+  Thread-1 convierte (lo ejecuta el hilo: Thread-1)
+== 1. N = 3 hilos con Runnable ==
+  Runnable-3 convierte
+  Runnable-1 convierte
+  Runnable-2 convierte
+
+== 2. start() frente a run() ==
+con run():
+  Hilo-run convierte (lo ejecuta el hilo: main)
+con start():
+  Hilo-start convierte (lo ejecuta el hilo: Hilo-start)
+
+== 3. Estados de un hilo ==
+antes de start():          NEW
+trabajando:                RUNNABLE
+durante sleep():           TIMED_WAITING
+esperando el synchronized: BLOCKED
+dentro de wait():          WAITING
+tras join():               TERMINATED
+
+== 4. Prioridades (el orden de llegada NO esta garantizado) ==
+ronda 1, terminan en este orden: prioridad 1  prioridad 5  prioridad 10  
+ronda 2, terminan en este orden: prioridad 5  prioridad 10  prioridad 1  
+ronda 3, terminan en este orden: prioridad 10  prioridad 5  prioridad 1  

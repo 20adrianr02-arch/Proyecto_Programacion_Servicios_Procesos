@@ -1,0 +1,17 @@
+      Conversor-3 convierte foto1.jpg
+Repartidor pone foto1.jpg  (en cola: 0)
+Repartidor pone foto2.jpg  (en cola: 1)
+Repartidor pone foto3.jpg  (en cola: 2)
+      Conversor-1 convierte foto2.jpg
+Repartidor pone foto4.jpg  (en cola: 1)
+      Conversor-2 convierte foto3.jpg
+Repartidor pone foto5.jpg  (en cola: 2)
+      Conversor-3 convierte foto4.jpg
+Repartidor pone foto6.jpg  (en cola: 2)
+Repartidor pone foto7.jpg  (en cola: 2)
+      Conversor-2 convierte foto6.jpg
+      Conversor-1 convierte foto5.jpg
+Repartidor pone foto8.jpg  (en cola: 2)
+      Conversor-2 convierte foto7.jpg
+      Conversor-1 convierte foto8.jpg
+Fin: todas las fotos convertidas

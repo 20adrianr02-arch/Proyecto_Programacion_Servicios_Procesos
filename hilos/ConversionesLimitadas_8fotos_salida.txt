@@ -1,0 +1,28 @@
+8 fotos, un hilo por foto, K = 2 conversiones a la vez
+
+foto2.jpg EMPIEZA   (conversiones activas: 2)
+foto1.jpg EMPIEZA   (conversiones activas: 1)
+   foto2.jpg -> foto2.webp
+   foto1.jpg -> foto1.webp
+foto2.jpg TERMINA   (codigo 0, quedan activas: 1)
+foto1.jpg TERMINA   (codigo 0, quedan activas: 0)
+foto4.jpg EMPIEZA   (conversiones activas: 1)
+foto3.jpg EMPIEZA   (conversiones activas: 2)
+   foto4.jpg -> foto4.webp
+   foto3.jpg -> foto3.webp
+foto4.jpg TERMINA   (codigo 0, quedan activas: 1)
+foto5.jpg EMPIEZA   (conversiones activas: 2)
+foto3.jpg TERMINA   (codigo 0, quedan activas: 1)
+foto8.jpg EMPIEZA   (conversiones activas: 2)
+   foto5.jpg -> foto5.webp
+   foto8.jpg -> foto8.webp
+foto5.jpg TERMINA   (codigo 0, quedan activas: 1)
+foto7.jpg EMPIEZA   (conversiones activas: 2)
+foto8.jpg TERMINA   (codigo 0, quedan activas: 1)
+foto6.jpg EMPIEZA   (conversiones activas: 2)
+   foto7.jpg -> foto7.webp
+   foto6.jpg -> foto6.webp
+foto7.jpg TERMINA   (codigo 0, quedan activas: 1)
+foto6.jpg TERMINA   (codigo 0, quedan activas: 0)
+
+Maximo de conversiones a la vez: 2 (K = 2)

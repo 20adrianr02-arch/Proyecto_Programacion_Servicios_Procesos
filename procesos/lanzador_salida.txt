@@ -1,0 +1,15 @@
+Antes de lanzar nada: fotos = 10
+
+== echo ==
+[padre 1643] el hijo 1644 ejecuta echo
+[hijo  1644] fotos = 11 (mi copia)
+convirtiendo foto1.jpg
+[padre 1643] fotos = 10 (la mia no ha cambiado)
+-> codigo de salida 0
+
+== orden_inventada ==
+[padre 1643] el hijo 1645 ejecuta orden_inventada
+[hijo  1645] fotos = 11 (mi copia)
+orden_inventada: No such file or directory
+[padre 1643] fotos = 10 (la mia no ha cambiado)
+-> codigo de salida 127

@@ -1,0 +1,18 @@
+=== Ejecucion 1 ===
+Esperado:      1500000
+Sin proteger:  579868
+volatile:      807782
+synchronized:  1500000
+AtomicInteger: 1500000
+=== Ejecucion 2 ===
+Esperado:      1500000
+Sin proteger:  970796
+volatile:      719129
+synchronized:  1500000
+AtomicInteger: 1500000
+=== Ejecucion 3 ===
+Esperado:      1500000
+Sin proteger:  964869
+volatile:      833170
+synchronized:  1500000
+AtomicInteger: 1500000

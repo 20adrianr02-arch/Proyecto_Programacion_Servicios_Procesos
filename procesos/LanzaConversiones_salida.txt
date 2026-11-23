@@ -1,0 +1,16 @@
+Soy el proceso 27564
+
+== foto1.jpg ==
+  conversor> foto1.jpg -> foto1.webp
+  PID del hijo: 23096, codigo de salida: 0
+
+== foto2.jpg ==
+  conversor> foto2.jpg -> foto2.webp
+  PID del hijo: 16760, codigo de salida: 0
+
+== documento.png ==
+  conversor (error)> formato no soportado: documento.png
+  PID del hijo: 20800, codigo de salida: 1
+
+== orden que no existe ==
+  No se pudo lanzar: Cannot run program "orden_inventada": CreateProcess error=2, El sistema no puede encontrar el archivo especificado

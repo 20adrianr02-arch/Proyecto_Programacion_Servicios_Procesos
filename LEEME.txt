@@ -1,0 +1,57 @@
+PixelLote - PSP UD1-UD2 (Procesos e hilos) - Ficha A
+=====================================================
+
+Datos de la ficha A
+  Planificacion: rafagas P1.P2.P3.P4 = 6.3.8.2, quantum 2
+  Acertijo fork():  fork(); if (fork() == 0) fork();   -> 6 procesos
+  Hilos: N = 3, M = 500.000 vueltas por hilo, K = 2 conversiones a la vez
+  Bernstein: S1: x = a + b . S2: y = x * 2 . S3: a = c - 1
+
+Maquina de pruebas
+  - Java: Windows 11 Pro, 16 CPU, Java 25 (javac 25).
+  - C:    WSL2, Ubuntu 26.04, 16 CPU, gcc 15.2 (fork() no existe en Windows).
+
+Estructura
+  procesos/
+    lanzador.c               fork + exec + wait; variable que demuestra la copia de memoria;
+                             orden inexistente (codigo 127)
+    acertijo.c               acertijo de fork() de la ficha A (6 lineas = 6 procesos)
+    Conversor.java           el "conversor": lee fotos por stdin, escribe por stdout/stderr
+    LanzaConversiones.java   ProcessBuilder: una conversion por foto, datos en los dos sentidos,
+                             codigo de salida y orden inexistente
+  hilos/
+    HilosFicha.java          N=3 hilos con Thread y Runnable, join, start() frente a run(),
+                             getState() y prioridades
+    Carrera.java             N=3 x M=500.000: sin proteger, volatile, synchronized, AtomicInteger
+    ConversionesLimitadas.java  un hilo por foto + ProcessBuilder + Semaphore(K=2)
+    VentanaCongelada.java    ventana Swing: trabajo en el hilo de la interfaz (MAL) y en otro (BIEN)
+    ProductorConsumidorFotos.java  (extra) BlockingQueue: un hilo reparte, varios convierten
+  Junto a cada programa hay un fichero *_salida.txt con su salida real.
+
+Como se compila y se ejecuta
+  C (en Linux / WSL), dentro de procesos/:
+      gcc -Wall -Wextra -o lanzador lanzador.c && ./lanzador
+      gcc -Wall -Wextra -o acertijo acertijo.c && ./acertijo | wc -l      (cuenta los procesos)
+  Java (JDK 11 o superior), dentro de procesos/ o de hilos/:
+      javac -Xlint:all *.java
+      java LanzaConversiones            (en procesos/)
+      java HilosFicha                   (en hilos/)
+      java Carrera                      (ejecutarlo 3 veces; hacen falta 2 CPU o mas)
+      java ConversionesLimitadas        (3 fotos, K=2)
+      java ConversionesLimitadas 8 2    (8 fotos, K=2; el segundo numero es K)
+      java VentanaCongelada             (abre una ventana; pulsa los dos botones)
+      java ProductorConsumidorFotos
+  Todo compila sin avisos con gcc -Wall -Wextra y javac -Xlint:all.
+
+Un error que me encontre y como lo arregle
+  Al compilar lanzador.c en WSL salio:
+      lanzador.c:1:10: fatal error: stdio.h: No such file or directory
+  gcc estaba instalado, pero sin las cabeceras de la biblioteca de C (paquete libc6-dev).
+  Lo arregle instalandolas:  sudo apt install libc6-dev   y volvio a compilar sin avisos.
+  (Otro punto delicado: en C hay que hacer fflush(stdout) antes de fork(); si no, el texto
+  pendiente en el buffer se copia al hijo y sale duplicado.)
+
+Uso de inteligencia artificial
+  He usado Claude (Anthropic) como apoyo para preparar y comentar el codigo y la guia de
+  estudio. He ejecutado los programas yo mismo y las salidas de los ficheros *_salida.txt
+  son reales.
