@@ -1,3 +1,4 @@
 *.class
 procesos/lanzador
 procesos/acertijo
+hilos/rust/carrera_arreglada

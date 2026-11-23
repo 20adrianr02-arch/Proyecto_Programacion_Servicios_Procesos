@@ -1,0 +1,3 @@
+Esperado:  1500000
+Mutex:     1500000
+Atomico:   1500000

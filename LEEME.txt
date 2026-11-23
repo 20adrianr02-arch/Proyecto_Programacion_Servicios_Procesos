@@ -9,7 +9,7 @@ Datos de la ficha A
 
 Maquina de pruebas
   - Java: Windows 11 Pro, 16 CPU, Java 25 (javac 25).
-  - C:    WSL2, Ubuntu 26.04, 16 CPU, gcc 15.2 (fork() no existe en Windows).
+  - C y Rust: WSL2, Ubuntu 26.04, 16 CPU, gcc 15.2, rustc 1.93.1 (fork() no existe en Windows).
 
 Estructura
   procesos/
@@ -26,7 +26,16 @@ Estructura
     ConversionesLimitadas.java  un hilo por foto + ProcessBuilder + Semaphore(K=2)
     VentanaCongelada.java    ventana Swing: trabajo en el hilo de la interfaz (MAL) y en otro (BIEN)
     ProductorConsumidorFotos.java  (extra) BlockingQueue: un hilo reparte, varios convierten
+    rust/carrera_no_compila.rs   la carrera en Rust: NO compila (error E0499), a proposito
+    rust/carrera_arreglada.rs    el arreglo en Rust: Arc<Mutex> y tipo atomico
   Junto a cada programa hay un fichero *_salida.txt con su salida real.
+
+Que lenguaje para cada problema (y por que)
+  1. Procesos        -> C     fork/exec/wait muestran lo que hace el sistema operativo.
+  2. Contador        -> Rust  la carrera no compila; el dato va dentro del cerrojo (Arc<Mutex>).
+                              (En Java se reproduce el fallo en ejecucion: hilos/Carrera.java.)
+  3. Memoria         -> Java  Semaphore + ProcessBuilder estan en la biblioteca estandar.
+  4. Ventana         -> Java  Swing, igual que la app de escritorio de PixelLote y Android.
 
 Como se compila y se ejecuta
   C (en Linux / WSL), dentro de procesos/:
@@ -41,6 +50,9 @@ Como se compila y se ejecuta
       java ConversionesLimitadas 8 2    (8 fotos, K=2; el segundo numero es K)
       java VentanaCongelada             (abre una ventana; pulsa los dos botones)
       java ProductorConsumidorFotos
+  Rust (en Linux / WSL), dentro de hilos/rust/:
+      rustc --edition 2021 carrera_no_compila.rs       (da error a proposito)
+      rustc --edition 2021 -o carrera_arreglada carrera_arreglada.rs && ./carrera_arreglada
   Todo compila sin avisos con gcc -Wall -Wextra y javac -Xlint:all.
 
 Un error que me encontre y como lo arregle

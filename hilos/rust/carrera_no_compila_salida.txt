@@ -1,0 +1,23 @@
+error[E0499]: cannot borrow `contador` as mutable more than once at a time
+  --> carrera_no_compila.rs:11:21
+   |
+ 9 |       thread::scope(|s| {
+   |                      - has type `&'1 Scope<'1, '_>`
+10 |           for _ in 0..3 {
+11 |               s.spawn(|| {
+   |               -       ^^ `contador` was mutably borrowed here in the previous iteration of the loop
+   |  _____________|
+   | |
+12 | |                 for _ in 0..500_000 {
+13 | |                     contador += 1; // tres hilos modificando lo mismo sin proteccion
+   | |                     -------- borrows occur due to use of `contador` in closure
+14 | |                 }
+15 | |             });
+   | |______________- argument requires that `contador` is borrowed for `'1`
+   |
+note: requirement that the value outlives `'1` introduced here
+  --> /build/rustc-1.93-DHHnHq/rustc-1.93-1.93.1+dfsg/library/std/src/thread/scoped.rs:200:35
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
