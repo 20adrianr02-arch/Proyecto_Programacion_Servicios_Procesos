@@ -1,0 +1,10 @@
+Coche 1 entra
+Coche 2 entra
+Coche 2 sale
+Coche 1 sale
+Coche 4 entra
+Coche 3 entra
+Coche 3 sale
+Coche 5 entra
+Coche 4 sale
+Coche 5 sale

@@ -10,6 +10,8 @@ Cada programa resuelve uno de los cuatro problemas de PixelLote y trae su salida
 | 3. Se queda sin memoria | **Java** | Demasiadas conversiones a la vez | `hilos/ConversionesLimitadas.java` | `Semaphore(K=2)` |
 | 4. La ventana se congela | **Java** | Trabajo en el hilo de la interfaz | `hilos/VentanaCongelada.java` | otro hilo + `invokeLater` |
 
+Ejemplos cortos (uno por problema): [`ejemplos_sencillos/`](ejemplos_sencillos).
+
 Extra: `hilos/ProductorConsumidorFotos.java` (`BlockingQueue`).
 
 Presentación: [`presentacion/PixelLote_presentacion.pdf`](presentacion/PixelLote_presentacion.pdf) (original en `.pptx`).
