@@ -1,19 +1,34 @@
-# PixelLote · PSP UD1-UD2 (Ficha A)
+# PixelLote · Procesos e hilos (PSP UD1-UD2, ficha A)
 
-Ejemplos de código para la charla técnica de Programación de Servicios y Procesos.
-Cada programa resuelve uno de los cuatro problemas de PixelLote y trae su salida real (`*_salida.txt`).
+PixelLote es una aplicación inventada que convierte lotes de fotos y tiene cuatro problemas.
 
-| Problema de PixelLote | Lenguaje | Qué pasa | Programa | Arreglo |
-|---|---|---|---|---|
-| 1. Lanza un programa por foto | **C** | Cada conversión es un **proceso** | `procesos/lanzador.c`, `acertijo.c`, `LanzaConversiones.java` | `fork`/`exec`/`wait`, `ProcessBuilder` |
-| 2. El contador no cuadra | **Rust** (+ Java) | **Condición de carrera** | `hilos/rust/*.rs`, `hilos/Carrera.java`, `HilosFicha.java` | Rust: no compila → `Arc<Mutex>`; Java: `synchronized`, `AtomicInteger` |
-| 3. Se queda sin memoria | **Java** | Demasiadas conversiones a la vez | `hilos/ConversionesLimitadas.java` | `Semaphore(K=2)` |
-| 4. La ventana se congela | **Java** | Trabajo en el hilo de la interfaz | `hilos/VentanaCongelada.java` | otro hilo + `invokeLater` |
+| Problema | Solución | Lenguaje |
+|---|---|---|
+| 1. Lanza un programa por cada foto | Crear el proceso, esperarlo y mirar cómo terminó | C |
+| 2. El contador no cuadra | Proteger el contador con un cerrojo (`Mutex`) | Rust |
+| 3. Se queda sin memoria | Limitar las conversiones con un semáforo | Java |
+| 4. La ventana se congela | Hacer el trabajo lento en otro hilo | Java |
 
-Ejemplos cortos (uno por problema): [`ejemplos_sencillos/`](ejemplos_sencillos).
+## Carpetas
 
-Extra: `hilos/ProductorConsumidorFotos.java` (`BlockingQueue`).
+| Carpeta | Contenido |
+|---|---|
+| `Posibles_Soluciones/` | Un ejemplo corto por problema, con capturas de la salida |
+| `Posibles_Casos_Reales/` | Cómo sería cada solución en una aplicación (Java) |
+| `procesos/` | Programas de procesos en C y Java |
+| `hilos/` | Programas de hilos en Java y Rust |
+| `ejemplos_sencillos/` | Los ejemplos de la presentación |
+| `presentacion/` | La presentación en PDF y PowerPoint |
 
-Presentación: [`presentacion/PixelLote_presentacion.pdf`](presentacion/PixelLote_presentacion.pdf) (original en `.pptx`).
+## Cómo ejecutar los ejemplos
 
-Cómo compilar y ejecutar: ver [LEEME.txt](LEEME.txt).
+Desde `Posibles_Soluciones/`. C y Rust en Linux o WSL:
+
+```sh
+gcc -Wall -Wextra -o p1 Ejer1_Posible_Solucion.c && ./p1
+rustc --edition 2021 -o p2 Ejer2_Posible_Solucion.rs && ./p2
+javac -encoding UTF-8 Ejer3_Posible_Solucion.java && java Ejer3_Posible_Solucion
+javac -encoding UTF-8 Ejer4_Posible_Solucion.java && java Ejer4_Posible_Solucion
+```
+
+El resto de programas se explica en [LEEME.txt](LEEME.txt).

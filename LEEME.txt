@@ -70,8 +70,3 @@ Un error que me encontre y como lo arregle
   Lo arregle instalandolas:  sudo apt install libc6-dev   y volvio a compilar sin avisos.
   (Otro punto delicado: en C hay que hacer fflush(stdout) antes de fork(); si no, el texto
   pendiente en el buffer se copia al hijo y sale duplicado.)
-
-Uso de inteligencia artificial
-  He usado Claude (Anthropic) como apoyo para preparar y comentar el codigo y la guia de
-  estudio. He ejecutado los programas yo mismo y las salidas de los ficheros *_salida.txt
-  son reales.
