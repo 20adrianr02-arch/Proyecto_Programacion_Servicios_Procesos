@@ -28,14 +28,11 @@ Estructura
     ProductorConsumidorFotos.java  (extra) BlockingQueue: un hilo reparte, varios convierten
     rust/carrera_no_compila.rs   la carrera en Rust: NO compila (error E0499), a proposito
     rust/carrera_arreglada.rs    el arreglo en Rust: Arc<Mutex> y tipo atomico
-  ejemplos_sencillos/        un ejemplo corto por problema (los que salen en la presentacion)
+  ejemplos_sencillos/        un ejemplo corto por problema
     problema1_proceso.c      C:    gcc -Wall -Wextra -o p1 problema1_proceso.c && ./p1
     problema2_contador.rs    Rust: rustc --edition 2021 -o p2 problema2_contador.rs && ./p2
     Parking.java             Java: javac -Xlint:all Parking.java && java Parking
     Camarero.java            Java: javac -Xlint:all Camarero.java && java Camarero
-  presentacion/
-    PixelLote_presentacion.pptx   la presentacion (12 diapositivas, con notas del orador)
-    PixelLote_presentacion.pdf    la misma presentacion en PDF
   Junto a cada programa hay un fichero *_salida.txt con su salida real.
 
 Que lenguaje para cada problema (y por que)
