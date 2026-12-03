@@ -18,6 +18,7 @@ PixelLote es una aplicación inventada que convierte lotes de fotos y tiene cuat
 | `procesos/` | Programas de procesos en C y Java |
 | `hilos/` | Programas de hilos en Java y Rust |
 | `ejemplos_sencillos/` | Ejemplos cortos de cada problema |
+| `presentacion/` | La presentación en PDF |
 
 ## Cómo ejecutar los ejemplos
 

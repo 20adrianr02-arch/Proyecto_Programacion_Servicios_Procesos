@@ -33,6 +33,8 @@ Estructura
     problema2_contador.rs    Rust: rustc --edition 2021 -o p2 problema2_contador.rs && ./p2
     Parking.java             Java: javac -Xlint:all Parking.java && java Parking
     Camarero.java            Java: javac -Xlint:all Camarero.java && java Camarero
+  presentacion/
+    PixelLote_presentacion.pdf    la presentacion en PDF (12 diapositivas)
   Junto a cada programa hay un fichero *_salida.txt con su salida real.
 
 Que lenguaje para cada problema (y por que)
